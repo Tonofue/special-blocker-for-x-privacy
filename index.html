@@ -67,81 +67,83 @@
 <!-- ==================== 日本語 ==================== -->
 <article id="ja" lang="ja">
 <h1>プライバシーポリシー — Special Blocker for X</h1>
-<p class="meta">制定日: 2026年9月23日<br>最終更新日: 2026年10月28日</p>
+<p class="meta">制定日: 2026年9月23日<br>最終更新日: 2026年12月31日</p>
 
 <p>本ポリシーは、Chrome 拡張機能「Special Blocker for X」（以下「本拡張機能」）における情報の取り扱いを説明するものです。本拡張機能は X Corp. とは関係のない、非公式のツールです。</p>
 
-<h2>0. 免責</h2>
+<h2>0. 免責と X のルール</h2>
+<div class="note">
+<p><strong>X のルールはサイトの自動操作を禁じており、アカウントが永久凍結される可能性があります</strong>（<a href="https://help.x.com/en/rules-and-policies/x-automation">X の自動化ルール（英語）</a>）。</p>
+</div>
 <ul>
 <li>本拡張機能は個人が開発したもので、X Corp. とは関係がなく、同社の承認・提携を受けたものではありません。「X」は X Corp. の商標です。</li>
-<li>本拡張機能は X の非公式の仕組みを使っており、X の仕様変更により予告なく動かなくなることがあります。</li>
-<li>短時間に多くのアカウントをブロックすると、X によりアカウントが制限・凍結される場合があります。設定と利用は利用者ご自身の判断と責任で行ってください。</li>
-<li>本拡張機能の利用によって生じた損害（アカウントの制限・凍結、誤ったブロックによる不利益を含みます）について、開発者は責任を負いません。ただし、開発者の故意または重大な過失による場合を除きます。</li>
+<li>本拡張機能は X の非公式の仕組みを使っています（ワンクリックブロックを含みます）。X の仕様変更により予告なく動かなくなることがあります。</li>
+<li>自動機能（定期巡回・NGワード自動ブロック・ブロックボタン連打・連鎖ブロック）は、最初はすべてOFFです。初めてONにする時に上記の危険を表示し、同意するまで動きません。</li>
+<li>速さや1時間あたりの上限を控えめにしても、制限や凍結を防げる保証はありません。関係のない人まで誤ってブロックする場合があります。</li>
+<li>利用は利用者ご自身の判断と責任で行ってください。本拡張機能の利用によって生じた損害（アカウントの制限・永久凍結、誤ったブロックによる不利益を含みます）について、開発者は責任を負いません。ただし、開発者の故意または重大な過失による場合を除きます。</li>
 <li>本拡張機能は現状のまま無償で提供され、特定の目的に適合することや不具合が無いことを保証しません。</li>
 </ul>
 
 <h2>1. 概要</h2>
-<div class="note">
 <ul>
-  <li>開発者は、利用者の個人情報やデータを<strong>一切収集しません</strong>。</li>
-  <li>本拡張機能の設定やログは、すべて<strong>利用者の端末内</strong>（<code>chrome.storage.local</code>）にのみ保存されます。</li>
-  <li>アクセス解析、広告、トラッキング、開発者が運営する外部サーバーは使用していません。</li>
-  <li>本拡張機能が通信する相手は <strong>x.com / twitter.com のみ</strong>です。</li>
+<li>本拡張機能は、下記の情報を<strong>利用者のブラウザ内で</strong>扱います。<strong>開発者はこれらを受け取りません</strong>。</li>
+<li>アクセス解析、広告、トラッキング、開発者が運営する外部サーバーは使用していません。</li>
+<li>本拡張機能が通信する相手は <strong>x.com / twitter.com のみ</strong>です。</li>
 </ul>
-</div>
 
 <h2>2. 端末内に保存する情報</h2>
-<p>次の情報は、利用者のブラウザ内（<code>chrome.storage.local</code>）にのみ保存され、開発者や第三者に送信されることはありません。</p>
+<p>次の情報は <code>chrome.storage.local</code>（このブラウザ内）に保存します。</p>
 <div class="table-wrap">
 <table>
   <thead><tr><th>種類</th><th>内容</th></tr></thead>
   <tbody>
-    <tr><td>設定</td><td>各機能のON/OFF、NGワード、除外ユーザーID、巡回URL、巡回スケジュール、巡回量、1時間あたりの自動ブロック上限などの設定値</td></tr>
-    <tr><td>ブロック履歴</td><td>ブロックした相手のユーザー名（@ID）、理由（例: 「NGワード: ○○」）、日時。直近50件と累計件数のみ</td></tr>
-    <tr><td>巡回履歴</td><td>巡回した日時、URL、サイトごとのブロック件数などの結果。直近20件のみ</td></tr>
-    <tr><td>動作用の情報</td><td>1時間あたりの自動ブロック数のカウント、投稿がなかったURLの一時スキップ期限、案内ページや支援バナーを表示済みかどうかの記録など</td></tr>
+    <tr><td>設定</td><td>各機能のON/OFF、NGワード、除外ユーザーID、巡回URL、スケジュール、巡回量、速さ、1時間あたりの上限、テーマなど</td></tr>
+    <tr><td>ブロック履歴</td><td>ブロックした相手の @ID、理由（当たったNGワードを含む）、日時。直近50件と累計件数</td></tr>
+    <tr><td>巡回履歴</td><td>巡回した日時、URL、サイトごとの結果。直近20件</td></tr>
+    <tr><td>同意の記録</td><td>自動機能に同意した日時と文面の版</td></tr>
+    <tr><td>動作用の情報</td><td>直近1時間の自動ブロックの時刻、投稿が無かったURLの一時スキップ期限、支援のお願いを閉じた記録など</td></tr>
   </tbody>
 </table>
 </div>
+<p>表示テーマと最後に開いたタブは、本拡張機能のページの <code>localStorage</code> にも保存します。</p>
 
 <h2>3. 保存せずに一時的に扱う情報</h2>
-<p>本拡張機能は、機能を実行するために次の情報を<strong>その場でのみ</strong>扱います。これらを保存したり、x.com / twitter.com 以外へ送信したりすることはありません。</p>
 <ul>
-  <li><strong>表示中のページの内容</strong>: NGワードの判定やブロック対象の特定のため、x.com 上に表示されているポストの本文・リンクURL・投稿者のユーザー名を読み取ります。</li>
-  <li><strong>ログイン中のセッション</strong>: ブロックなどの操作を行うため、利用者が x.com にログインしている既存のセッション（Cookie）を使って x.com にリクエストを送ります。その際、x.com のページ上にある CSRF 対策用のトークン（<code>ct0</code>）を読み取り、同じ x.com へのリクエストにのみ付与します。パスワードを扱うことはありません。</li>
-  <li><strong>フォロー関係</strong>: 誤ってフォロー中の相手をブロックしないよう、相手をフォローしているか・ブロック済みかを x.com に問い合わせ、結果をメモリ上に最大10分間だけ保持します。</li>
+<li><strong>表示中のページの内容</strong>: NGワードの判定やブロック対象の特定のため、x.com / twitter.com に表示された投稿の本文、リンク、表示名、@ID、引用や「ブロックしたアカウント」の表示、画面に出ているご自身の @ID を読み取ります。</li>
+<li><strong>ログイン中のセッション</strong>: ご利用中のログイン（Cookie）で x.com にリクエストを送ります。そのために CSRF 対策用のトークン（<code>ct0</code>）を読み取り、同じサイトへのリクエストにだけ付けます。パスワードは扱いません。</li>
+<li><strong>フォロー関係</strong>: フォロー中の相手を誤ってブロックしないよう、x.com に問い合わせ、結果をメモリ上に最大10分間だけ保持します。</li>
 </ul>
 
 <h2>4. 通信について</h2>
-<p>本拡張機能が行う通信は、利用者が設定・操作した機能を実行するための、x.com / twitter.com へのリクエストのみです。</p>
 <ul>
-  <li>ブロックの実行（<code>/i/api/1.1/blocks/create.json</code>）</li>
-  <li>フォロー／ブロック状況の確認（<code>/i/api/1.1/friendships/lookup.json</code>）</li>
-  <li>巡回機能で、利用者が登録した検索結果・コミュニティのページを開くこと</li>
+<li>ブロックの実行（<code>/i/api/1.1/blocks/create.json</code>、使えない場合は画面のメニュー操作）</li>
+<li>フォロー／ブロック状況の確認（<code>/i/api/1.1/friendships/lookup.json</code>）</li>
+<li>定期巡回で、利用者が登録したURLを開くこと（x.com 以外を登録した場合はそのページも開きますが、内容は読み取りません）</li>
 </ul>
 <p>これらは利用者自身のアカウントで X のサービスを利用する行為であり、X 上での情報の取り扱いには X のプライバシーポリシーが適用されます。</p>
 
-<h2>5. 第三者への提供</h2>
-<p>開発者は利用者のデータを受け取らないため、第三者に提供・販売・共有することはありません。本拡張機能は、利用者のデータを広告、信用力の判断、その他本拡張機能の目的と無関係な用途に使用しません。</p>
-<p>本拡張機能による情報の利用は、<a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store ユーザーデータに関するポリシー</a>（「Limited Use（使用の制限）」の要件を含む）に準拠しています。</p>
+<h2>5. 第三者への提供と使用の制限</h2>
+<p>開発者は利用者のデータを受け取らないため、第三者に提供・販売・共有することはありません。データは本拡張機能の目的（望まないアカウントのブロック）にだけ使い、広告や信用力の判断には使いません。</p>
+<p>本拡張機能による情報の利用は、<a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store ユーザーデータに関するポリシー</a>（「使用の制限（Limited Use）」の要件を含む）に準拠します。</p>
 
-<h2>6. 支援リンク（Ko-fi）</h2>
-<p>ポップアップ等にある支援リンクを押すと、拡張機能内の応援ページが新しいタブで開きます。応援ページには Ko-fi 公式の支援パネル（ko-fi.com の埋め込みウィジェット）とボタン画像が表示され、<b>このページを開いたときに限り</b> ko-fi.com / storage.ko-fi.com と通信します。ポップアップや X のページから Ko-fi に通信することはありません。本拡張機能から Ko-fi に利用者の情報（設定・ログ・X のアカウント情報など）を送ることはありません。支援の金額選択・お支払いは Ko-fi のパネル内で行われ、本拡張機能は支払い情報に触れません。Ko-fi 上での支援やお支払いには Ko-fi のプライバシーポリシーが適用されます。</p>
+<h2>6. 外部リンク（Ko-fi など）</h2>
+<p>支援ボタンを押すと ko-fi.com のページが新しいタブで開きます。本拡張機能は Ko-fi の画像やパネルを読み込まず、利用者の情報を送りません。開いた先では Ko-fi のプライバシーポリシーが適用されます。X のルールのページ、本ポリシー、お問い合わせのメールも、押した時にだけ開きます。</p>
 
-<h2>7. 設定のエクスポート</h2>
-<p>設定のエクスポート機能を使うと、設定内容（NGワード、除外ユーザーID、巡回URLなど）を含む JSON ファイルが利用者の端末に保存されます。このファイルは利用者自身が管理するもので、本拡張機能がどこかへ送信することはありません。</p>
+<h2>7. 設定の書き出し</h2>
+<p>書き出し機能を使うと、設定内容（NGワード、除外ユーザーID、巡回URLなど）を含む JSON をファイルまたはクリップボードに出力します。利用者自身で管理してください。同意の記録とブロック履歴は含みません。</p>
 
-<h2>8. データの削除</h2>
+<h2>8. データの削除と同意の取り消し</h2>
 <ul>
-  <li>ブロック履歴は、ポップアップの「ログ」タブにある「クリア」ボタンで削除できます。</li>
-  <li>本拡張機能をアンインストールすると、端末内に保存されたすべてのデータが Chrome により削除されます。</li>
+<li>ブロック履歴は、ポップアップの「設定」タブの「クリア」で削除できます。</li>
+<li>自動機能への同意は、ポップアップの「ブロック」「巡回」タブの注意欄から取り消せます。</li>
+<li>本拡張機能をアンインストールすると、保存されたデータは Chrome により削除されます。</li>
 </ul>
 
 <h2>9. ポリシーの変更</h2>
-<p>本ポリシーを変更する場合は、このページを更新し、上部の「最終更新日」を改めます。データの取り扱いに重要な変更がある場合は、拡張機能の更新内容でもお知らせします。</p>
+<p>変更する場合はこのページを更新し、「最終更新日」を改めます。データの取り扱いに重要な変更がある場合は、拡張機能内でもお知らせします。</p>
 
 <h2>10. お問い合わせ</h2>
-<p>本ポリシーに関するお問い合わせ: <a href="mailto:rkytono+dev@gmail.com">rkytono+dev@gmail.com</a></p>
+<p><a href="mailto:tonofue@icloud.com">tonofue@icloud.com</a></p>
 </article>
 
 <hr>
@@ -149,79 +151,82 @@
 <!-- ==================== English ==================== -->
 <article id="en" lang="en">
 <h1>Privacy Policy — Special Blocker for X</h1>
-<p class="meta">Effective date: September 23, 2026<br>Last updated: November 6, 2026</p>
+<p class="meta">Effective date: September 23, 2026<br>Last updated: December 31, 2026</p>
 
 <p>This policy explains how the Chrome extension "Special Blocker for X" (the "Extension") handles information. The Extension is an unofficial tool and is not affiliated with X Corp.</p>
 
-<h2>0. Disclaimer</h2>
+<h2>0. Disclaimer and X's rules</h2>
+<div class="note">
+<p><strong>X's rules prohibit automating the website, and your account may be permanently suspended</strong> (<a href="https://help.x.com/en/rules-and-policies/x-automation">X automation rules</a>).</p>
+</div>
 <ul>
-<li>The Extension is not affiliated with, endorsed by, or sponsored by X Corp. "X" is a trademark of X Corp.</li>
-<li>The Extension uses unofficial X interfaces and may stop working at any time. Blocking many accounts in a short time may result in restrictions or suspension of your X account.</li>
-<li>THE EXTENSION IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. To the maximum extent permitted by applicable law, the developer shall not be liable for any damages arising from its use, including account restrictions, suspension, or mistaken blocks, except for damages caused by the developer's willful misconduct or gross negligence.</li>
+<li>The Extension is made by an individual and is not affiliated with, endorsed by, or sponsored by X Corp. "X" is a trademark of X Corp.</li>
+<li>The Extension uses unofficial X interfaces (including for one-click block) and may stop working at any time.</li>
+<li>The automatic features (scheduled patrol, NG-word auto-block, rapid-fire block, chain block) are all OFF at first. The first time you turn one on, the Extension shows the risk above, and they do not run until you agree.</li>
+<li>Slow speed or a low hourly limit does not guarantee that you will not be restricted or suspended. Accounts that did nothing wrong may be blocked by mistake.</li>
+<li>You use the Extension at your own risk. THE EXTENSION IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. To the maximum extent permitted by applicable law, the developer shall not be liable for any damages arising from its use, including account restrictions, permanent suspension, or mistaken blocks, except for damages caused by the developer's willful misconduct or gross negligence.</li>
 </ul>
 
 <h2>1. Summary</h2>
-<div class="note">
 <ul>
-  <li>The developer does <strong>not collect</strong> any personal information or user data.</li>
-  <li>All settings and logs are stored <strong>only on your device</strong> (<code>chrome.storage.local</code>).</li>
-  <li>The Extension uses no analytics, advertising, tracking, or developer-operated servers.</li>
-  <li>The Extension communicates <strong>only with x.com / twitter.com</strong>.</li>
+<li>The Extension handles the information below <strong>inside your browser</strong>. <strong>The developer does not receive it.</strong></li>
+<li>No analytics, advertising, tracking, or developer-operated servers.</li>
+<li>The Extension communicates <strong>only with x.com / twitter.com</strong>.</li>
 </ul>
-</div>
 
 <h2>2. Information stored on your device</h2>
-<p>The following information is stored only in your browser (<code>chrome.storage.local</code>) and is never sent to the developer or any third party.</p>
+<p>Stored in <code>chrome.storage.local</code> (inside this browser):</p>
 <div class="table-wrap">
 <table>
   <thead><tr><th>Type</th><th>Contents</th></tr></thead>
   <tbody>
-    <tr><td>Settings</td><td>On/off state of each feature, NG words, whitelisted handles, patrol URLs, patrol schedule and amounts, hourly limit for automatic blocks, and similar settings</td></tr>
-    <tr><td>Block log</td><td>Handle (@username) of each blocked account, the reason (e.g. "NG word: …"), and the time. Only the latest 50 entries and a total count</td></tr>
-    <tr><td>Patrol history</td><td>Time, URLs, and per-site results such as the number of blocks. Only the latest 20 runs</td></tr>
-    <tr><td>Operational data</td><td>The hourly counter for automatic blocks, temporary skip periods for URLs that had no posts, and whether the onboarding page or support banner has been shown</td></tr>
+    <tr><td>Settings</td><td>On/off state of each feature, NG words, excluded handles, patrol URLs, schedule, amounts, speed, hourly limit, theme and similar</td></tr>
+    <tr><td>Block log</td><td>Handle of each blocked account, the reason (including the matched word), and the time. Latest 50 entries and a total count</td></tr>
+    <tr><td>Patrol history</td><td>Time, URLs and per-site results. Latest 20 runs</td></tr>
+    <tr><td>Consent record</td><td>When you agreed to the automatic features, and the version of the text</td></tr>
+    <tr><td>Operational data</td><td>Times of automatic blocks in the last hour, temporary skip periods for URLs with no posts, dismissed support prompts and similar</td></tr>
   </tbody>
 </table>
 </div>
+<p>The theme and the last opened tab are also kept in the <code>localStorage</code> of the Extension's own pages.</p>
 
 <h2>3. Information handled temporarily and not stored</h2>
-<p>To perform its functions, the Extension handles the following information <strong>only in the moment</strong>. It is never stored, and never sent anywhere other than x.com / twitter.com.</p>
 <ul>
-  <li><strong>Content of the page you are viewing</strong>: To match NG words and identify whom to block, the Extension reads the text, link URLs, and author handles of posts displayed on x.com.</li>
-  <li><strong>Your logged-in session</strong>: To perform actions such as blocking, the Extension sends requests to x.com using your existing logged-in session (cookies). For this, it reads the CSRF token (<code>ct0</code>) available on the x.com page and attaches it only to requests to the same x.com. The Extension never handles your password.</li>
-  <li><strong>Follow relationships</strong>: To avoid blocking accounts you follow by mistake, the Extension asks x.com whether you follow or have already blocked an account, and keeps the result in memory for up to 10 minutes.</li>
+<li><strong>Content of the page</strong>: to match NG words and identify whom to block, the Extension reads the text, links, display names and handles of posts on x.com / twitter.com, the quote and "blocked account" notices, and your own handle as shown on the page.</li>
+<li><strong>Your logged-in session</strong>: requests to x.com are sent with your existing session (cookies). For this it reads the CSRF token (<code>ct0</code>) and attaches it only to requests to the same site. It never handles your password.</li>
+<li><strong>Follow relationships</strong>: to avoid blocking accounts you follow, it asks x.com and keeps the answer in memory for up to 10 minutes.</li>
 </ul>
 
 <h2>4. Network communication</h2>
-<p>The Extension only sends requests to x.com / twitter.com in order to perform the features you have configured or triggered:</p>
 <ul>
-  <li>Blocking an account (<code>/i/api/1.1/blocks/create.json</code>)</li>
-  <li>Checking follow/block status (<code>/i/api/1.1/friendships/lookup.json</code>)</li>
-  <li>Opening the search or community pages you registered, during a patrol</li>
+<li>Blocking an account (<code>/i/api/1.1/blocks/create.json</code>, or the on-page menu if that is unavailable)</li>
+<li>Checking follow/block status (<code>/i/api/1.1/friendships/lookup.json</code>)</li>
+<li>Opening the URLs you registered during a patrol (if you register a page outside x.com it is opened too, but its content is not read)</li>
 </ul>
-<p>These requests are made with your own account on X's service, and X's privacy policy applies to how information is handled on X.</p>
+<p>These requests are made with your own account on X's service, and X's privacy policy applies on X.</p>
 
-<h2>5. Sharing with third parties</h2>
-<p>Because the developer receives none of your data, it is never provided, sold, or shared with third parties. The Extension does not use your data for advertising, for determining creditworthiness, or for any purpose unrelated to the Extension's single purpose.</p>
+<h2>5. Sharing and Limited Use</h2>
+<p>Because the developer receives none of your data, it is never sold or shared. The data is used only for the Extension's single purpose (blocking unwanted accounts), never for advertising or for determining creditworthiness.</p>
 <p>The use of information by the Extension complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including the Limited Use requirements.</p>
 
-<h2>6. Support link (Ko-fi)</h2>
-<p>Clicking the support link (for example, in the popup) opens the Extension's own support page in a new tab. That page shows Ko-fi's official tip panel (an embedded ko-fi.com widget) and button image, so it connects to ko-fi.com / storage.ko-fi.com <b>only while that page is open</b>. The popup and X pages never contact Ko-fi. The Extension does not send any of your information (settings, logs, X account details, etc.) to Ko-fi. Choosing an amount and paying happen inside Ko-fi's panel; the Extension never touches payment details. Ko-fi's privacy policy applies to any support or payment you make on Ko-fi.</p>
+<h2>6. External links (Ko-fi and others)</h2>
+<p>The support button opens a ko-fi.com page in a new tab. The Extension loads no Ko-fi images or panels and sends Ko-fi none of your information. Ko-fi's privacy policy applies on that page. The links to X's rules, this policy and the contact email also open only when you click them.</p>
 
 <h2>7. Settings export</h2>
-<p>When you use the settings export feature, a JSON file containing your settings (NG words, whitelisted handles, patrol URLs, etc.) is saved to your device. You control this file; the Extension does not send it anywhere.</p>
+<p>The export feature outputs your settings (NG words, excluded handles, patrol URLs, etc.) as JSON to a file or the clipboard, under your control. It does not include the consent record or the block log.</p>
 
-<h2>8. Deleting your data</h2>
+<h2>8. Deleting your data and withdrawing consent</h2>
 <ul>
-  <li>You can delete the block log with the "Clear" button on the "Log" tab of the popup.</li>
-  <li>Uninstalling the Extension causes Chrome to delete all data the Extension stored on your device.</li>
+<li>Delete the block log with "Clear" on the "Settings" tab of the popup.</li>
+<li>Withdraw consent for the automatic features from the notice on the "Block" or "Patrol" tab.</li>
+<li>Uninstalling the Extension causes Chrome to delete the data it stored.</li>
 </ul>
 
 <h2>9. Changes to this policy</h2>
-<p>If this policy changes, this page will be updated and the "Last updated" date above will be revised. Significant changes to data handling will also be noted in the Extension's release notes.</p>
+<p>If this policy changes, this page will be updated and the "Last updated" date revised. Significant changes to data handling will also be announced in the Extension.</p>
 
 <h2>10. Contact</h2>
-<p>Questions about this policy: <a href="mailto:rkytono+dev@gmail.com">rkytono+dev@gmail.com</a></p>
+<p><a href="mailto:tonofue@icloud.com">tonofue@icloud.com</a></p>
 </article>
 
 <footer>Special Blocker for X is not affiliated with, endorsed by, or sponsored by X Corp. / Special Blocker for X は X Corp. とは関係のない非公式ツールです。</footer>
